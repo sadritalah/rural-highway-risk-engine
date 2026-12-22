@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Road Segment Feature",
+  "type": "object",
+  "required": [
+    "type",
+    "geometry",
+    "properties"
+  ],
+  "properties": {
+    "type": {
+      "const": "Feature"
+    },
+    "geometry": {
+      "type": "object",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "const": "LineString"
+        },
+        "coordinates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "required": [
+        "segment_id",
+        "road_class",
+        "data_kind"
+      ],
+      "properties": {
+        "segment_id": {
+          "type": "string"
+        },
+        "road_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "road_class": {
+          "type": "string"
+        },
+        "length_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "curvature_class": {
+          "enum": [
+            "straight",
+            "gentle",
+            "moderate",
+            "sharp",
+            "unknown"
+          ]
+        },
+        "curve_radius_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "visibility_class": {
+          "enum": [
+            "normal",
+            "restricted",
+            "blind_curve",
+            "unknown"
+          ]
+        },
+        "overtaking_restricted": {
+          "type": "boolean"
+        },
+        "historical_risk_level": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "unknown"
+          ]
+        },
+        "posted_speed_kph": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "data_kind": {
+          "enum": [
+            "verified",
+            "derived",
+            "demo",
+            "simulated"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

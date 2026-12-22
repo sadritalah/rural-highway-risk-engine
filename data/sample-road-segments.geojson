@@ -1,0 +1,210 @@
+{
+  "type": "FeatureCollection",
+  "name": "Fictional Demo Route \u2014 Simulated Data",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            88.3,
+            22.5
+          ],
+          [
+            88.302,
+            22.5002
+          ],
+          [
+            88.304,
+            22.5004
+          ]
+        ]
+      },
+      "properties": {
+        "segment_id": "SEG-A",
+        "road_name": "Fictional Demo Rural Link",
+        "road_class": "tertiary",
+        "length_m": 350,
+        "curvature_class": "straight",
+        "curve_radius_m": null,
+        "visibility_class": "normal",
+        "overtaking_restricted": false,
+        "historical_risk_level": "low",
+        "posted_speed_kph": null,
+        "data_kind": "simulated",
+        "source": "fictional_hackathon_demo_fixture"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            88.304,
+            22.5004
+          ],
+          [
+            88.305,
+            22.501
+          ],
+          [
+            88.306,
+            22.502
+          ]
+        ]
+      },
+      "properties": {
+        "segment_id": "SEG-B",
+        "road_name": "Fictional Demo Rural Link",
+        "road_class": "tertiary",
+        "length_m": 280,
+        "curvature_class": "moderate",
+        "curve_radius_m": 180,
+        "visibility_class": "normal",
+        "overtaking_restricted": false,
+        "historical_risk_level": "low",
+        "posted_speed_kph": null,
+        "data_kind": "simulated",
+        "source": "fictional_hackathon_demo_fixture"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            88.306,
+            22.502
+          ],
+          [
+            88.3065,
+            22.503
+          ],
+          [
+            88.307,
+            22.504
+          ]
+        ]
+      },
+      "properties": {
+        "segment_id": "SEG-C",
+        "road_name": "Fictional Demo Rural Link",
+        "road_class": "tertiary",
+        "length_m": 420,
+        "curvature_class": "sharp",
+        "curve_radius_m": 65,
+        "visibility_class": "blind_curve",
+        "overtaking_restricted": true,
+        "historical_risk_level": "medium",
+        "posted_speed_kph": null,
+        "data_kind": "simulated",
+        "source": "fictional_hackathon_demo_fixture"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            88.307,
+            22.504
+          ],
+          [
+            88.309,
+            22.5045
+          ],
+          [
+            88.311,
+            22.505
+          ]
+        ]
+      },
+      "properties": {
+        "segment_id": "SEG-D",
+        "road_name": "Fictional Demo Rural Link",
+        "road_class": "tertiary",
+        "length_m": 500,
+        "curvature_class": "gentle",
+        "curve_radius_m": 300,
+        "visibility_class": "normal",
+        "overtaking_restricted": false,
+        "historical_risk_level": "high",
+        "posted_speed_kph": null,
+        "data_kind": "simulated",
+        "source": "fictional_hackathon_demo_fixture"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            88.311,
+            22.505
+          ],
+          [
+            88.313,
+            22.5052
+          ],
+          [
+            88.315,
+            22.5054
+          ]
+        ]
+      },
+      "properties": {
+        "segment_id": "SEG-E",
+        "road_name": "Fictional Demo Rural Link",
+        "road_class": "tertiary",
+        "length_m": 450,
+        "curvature_class": "gentle",
+        "curve_radius_m": 350,
+        "visibility_class": "normal",
+        "overtaking_restricted": false,
+        "historical_risk_level": "low",
+        "posted_speed_kph": null,
+        "data_kind": "simulated",
+        "source": "fictional_hackathon_demo_fixture"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            88.315,
+            22.5054
+          ],
+          [
+            88.317,
+            22.506
+          ],
+          [
+            88.319,
+            22.507
+          ]
+        ]
+      },
+      "properties": {
+        "segment_id": "SEG-F",
+        "road_name": "Fictional Demo Rural Link",
+        "road_class": "tertiary",
+        "length_m": 390,
+        "curvature_class": "moderate",
+        "curve_radius_m": 150,
+        "visibility_class": "restricted",
+        "overtaking_restricted": true,
+        "historical_risk_level": "medium",
+        "posted_speed_kph": null,
+        "data_kind": "simulated",
+        "source": "fictional_hackathon_demo_fixture"
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "demo_scenarios": [
+    {
+      "segment_id": "SEG-A",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "source": "demo_fixture",
+      "is_simulated": true,
+      "rainfall_mm_per_hour": 0.0,
+      "visibility_m": 5000,
+      "fog": false
+    },
+    {
+      "segment_id": "SEG-E",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "source": "demo_fixture",
+      "is_simulated": true,
+      "rainfall_mm_per_hour": 12.0,
+      "visibility_m": 1800,
+      "fog": false
+    },
+    {
+      "segment_id": "SEG-F",
+      "observed_at": "2026-12-22T12:00:00Z",
+      "source": "demo_fixture",
+      "is_simulated": true,
+      "rainfall_mm_per_hour": 1.0,
+      "visibility_m": 350,
+      "fog": true
+    }
+  ]
+}
