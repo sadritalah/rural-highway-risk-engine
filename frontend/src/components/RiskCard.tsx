@@ -1,0 +1,183 @@
+import {
+  AlertOctagon,
+  AlertTriangle,
+  CheckCircle2,
+  HelpCircle,
+  Navigation,
+} from 'lucide-react';
+import type { NearbyRiskResponse, RiskLevel } from '../types/api';
+
+interface RiskCardProps {
+  assessment: NearbyRiskResponse | null;
+  noMatchReason: string | null;
+  isLoading: boolean;
+  errorMessage: string | null;
+}
+
+const LEVEL_LABELS: Record<RiskLevel, string> = {
+  low: 'LOW RISK',
+  moderate: 'MODERATE RISK',
+  high: 'HIGH RISK',
+  critical: 'CRITICAL RISK',
+  unknown: 'UNKNOWN RISK',
+};
+
+function RiskIcon({ level }: { level: RiskLevel }) {
+  switch (level) {
+    case 'critical':
+    case 'high':
+      return <AlertOctagon size={28} aria-hidden="true" />;
+    case 'moderate':
+      return <AlertTriangle size={28} aria-hidden="true" />;
+    case 'low':
+      return <CheckCircle2 size={28} aria-hidden="true" />;
+    default:
+      return <HelpCircle size={28} aria-hidden="true" />;
+  }
+}
+
+export function RiskCard({
+  assessment,
+  noMatchReason,
+  isLoading,
+  errorMessage,
+}: RiskCardProps) {
+  if (noMatchReason) {
+    return (
+      <section
+        className="risk-card risk-level-unknown"
+        aria-live="polite"
+        data-testid="risk-card"
+      >
+        <div className="risk-card-top">
+          <div className="risk-level-pill">
+            <HelpCircle size={24} aria-hidden="true" />
+            <span>UNKNOWN — NO ROAD MATCH</span>
+          </div>
+        </div>
+        <p className="risk-action-message">{noMatchReason}</p>
+        <p className="speed-advisory-note">
+          No advisory available. Obey posted speed limits and road signs.
+        </p>
+      </section>
+    );
+  }
+
+  if (errorMessage && !assessment) {
+    return (
+      <section
+        className="risk-card risk-level-unknown"
+        aria-live="polite"
+        data-testid="risk-card"
+      >
+        <div className="risk-card-top">
+          <div className="risk-level-pill">
+            <HelpCircle size={24} aria-hidden="true" />
+            <span>ADVISORY UNAVAILABLE</span>
+          </div>
+        </div>
+        <p className="risk-action-message">{errorMessage}</p>
+      </section>
+    );
+  }
+
+  if (!assessment) {
+    return (
+      <section
+        className="risk-card risk-level-unknown"
+        aria-live="polite"
+        data-testid="risk-card"
+      >
+        <div className="risk-card-top">
+          <div className="risk-level-pill">
+            <Navigation size={24} aria-hidden="true" />
+            <span>{isLoading ? 'EVALUATING ROUTE...' : 'READY TO START'}</span>
+          </div>
+        </div>
+        <p className="risk-action-message">
+          Start the Demo Route or enable Live GPS to receive upcoming road-risk
+          advisories.
+        </p>
+      </section>
+    );
+  }
+
+  const { risk, advisory, upcoming_segment, data_quality, calculation_mode } =
+    assessment;
+  const activeFactors = risk.factors.filter((f) => f.status === 'present');
+  const unknownFactors = risk.factors.filter((f) => f.status === 'unknown');
+  const isSimulated =
+    calculation_mode === 'demo' ||
+    data_quality.road_data === 'current_for_demo' ||
+    data_quality.weather === 'simulated_available';
+
+  return (
+    <section
+      className={`risk-card risk-level-${risk.level}`}
+      aria-live="polite"
+      data-testid="risk-card"
+    >
+      <div className="risk-card-top">
+        <div className="risk-level-pill" data-testid="risk-level-label">
+          <RiskIcon level={risk.level} />
+          <span>{LEVEL_LABELS[risk.level]}</span>
+        </div>
+        <div className="risk-meta-pills">
+          {isSimulated && (
+            <span className="pill-tag pill-simulated">SIMULATED DEMO</span>
+          )}
+          <span className="pill-tag">
+            Confidence: {risk.confidence.toUpperCase()}
+          </span>
+        </div>
+      </div>
+
+      <div className="segment-distance-row">
+        <span className="segment-id-label" data-testid="upcoming-segment-id">
+          {upcoming_segment.segment_id}
+          {upcoming_segment.road_name ? ` · ${upcoming_segment.road_name}` : ''}
+        </span>
+        <span className="distance-ahead-badge" data-testid="distance-ahead">
+          {upcoming_segment.distance_ahead_m > 0
+            ? `${Math.round(upcoming_segment.distance_ahead_m)} m ahead`
+            : 'Current segment'}
+        </span>
+      </div>
+
+      <p className="risk-action-message" data-testid="advisory-message">
+        {advisory.message}
+      </p>
+
+      <div className="speed-advisory-box" data-testid="speed-advisory-box">
+        {advisory.recommended_speed_kph !== null ? (
+          <strong>
+            Prototype Advisory Speed: {advisory.recommended_speed_kph} km/h
+            (Not a legal limit)
+          </strong>
+        ) : (
+          <span>
+            No numeric speed recommendation — obey posted limits and road signs.
+          </span>
+        )}
+      </div>
+
+      {activeFactors.length > 0 && (
+        <div className="factor-chips" aria-label="Contributing risk factors">
+          {activeFactors.map((factor) => (
+            <span key={factor.code} className="factor-chip">
+              {factor.label}
+              {factor.contribution !== null ? ` (+${factor.contribution})` : ''}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {unknownFactors.length > 0 && (
+        <p className="unknown-factors-note">
+          Unavailable inputs:{' '}
+          {unknownFactors.map((f) => f.label).join(' · ')}
+        </p>
+      )}
+    </section>
+  );
+}
