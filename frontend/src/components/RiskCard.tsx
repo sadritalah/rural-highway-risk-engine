@@ -12,6 +12,7 @@ interface RiskCardProps {
   noMatchReason: string | null;
   isLoading: boolean;
   errorMessage: string | null;
+  onSwitchToDemo?: () => void;
 }
 
 const LEVEL_LABELS: Record<RiskLevel, string> = {
@@ -41,6 +42,7 @@ export function RiskCard({
   noMatchReason,
   isLoading,
   errorMessage,
+  onSwitchToDemo,
 }: RiskCardProps) {
   if (noMatchReason) {
     return (
@@ -59,6 +61,15 @@ export function RiskCard({
         <div className="speed-advisory-box">
           No advisory available. Obey posted speed limits and road signs.
         </div>
+        {onSwitchToDemo && (
+          <button
+            type="button"
+            className="control-btn control-btn-primary"
+            onClick={onSwitchToDemo}
+          >
+            Switch to Demo Route (SEG-A to SEG-F)
+          </button>
+        )}
       </section>
     );
   }

@@ -15,6 +15,12 @@ interface StatusHeaderProps {
   onToggleMute: () => void;
 }
 
+function formatAccuracy(acc: number | null | undefined): string {
+  if (!acc) return '';
+  if (acc >= 1000) return ` ±${(acc / 1000).toFixed(1)}km`;
+  return ` ±${Math.round(acc)}m`;
+}
+
 export function StatusHeader({
   driveMode,
   gpsState,
@@ -39,7 +45,7 @@ export function StatusHeader({
         return (
           <span className="badge badge-ok" data-testid="gps-status">
             <span className="status-dot" aria-hidden="true" />
-            GPS Active{acc ? ` ±${Math.round(acc)}m` : ''}
+            GPS Active{formatAccuracy(acc)}
           </span>
         );
       }
@@ -48,7 +54,7 @@ export function StatusHeader({
         return (
           <span className="badge badge-warn" data-testid="gps-status">
             <span className="status-dot" aria-hidden="true" />
-            Low GPS Accuracy{acc ? ` ±${Math.round(acc)}m` : ''}
+            Low GPS Accuracy{formatAccuracy(acc)}
           </span>
         );
       }

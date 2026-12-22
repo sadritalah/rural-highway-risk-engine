@@ -211,7 +211,7 @@ export function App() {
         if (err instanceof ApiClientError && err.code === 'NO_ROAD_MATCH') {
           setAssessment(null);
           setNoMatchReason(
-            'No road segment matched within threshold. Risk is unknown.',
+            'Your current GPS position is outside the mapped demo corridor (22.500°N, 88.300°E). Risk is unknown.',
           );
           setErrorMessage(null);
         } else if (driveMode === 'demo' || cachedPackage) {
@@ -329,6 +329,9 @@ export function App() {
             noMatchReason={noMatchReason}
             isLoading={isLoading}
             errorMessage={errorMessage}
+            onSwitchToDemo={
+              driveMode === 'live' ? () => handleSelectMode('demo') : undefined
+            }
           />
 
           <RiskDetailPanel assessment={assessment} alertHistory={alertHistory} />
