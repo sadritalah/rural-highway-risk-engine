@@ -16,19 +16,19 @@ function getSegmentColor(
   isUpcoming: boolean,
   isMatched: boolean,
 ): string {
-  if (isUpcoming) return '#f59e0b';
-  if (isMatched) return '#38bdf8';
+  if (isUpcoming) return '#e5a93c';
+  if (isMatched) return '#ededed';
   const props = segment.properties;
   if (
     props.visibility_class === 'blind_curve' ||
     props.curvature_class === 'sharp'
   ) {
-    return '#ef4444';
+    return '#e5484d';
   }
   if (props.historical_risk_level === 'high') {
-    return '#f97316';
+    return '#d97706';
   }
-  return '#64748b';
+  return '#52525b';
 }
 
 export function RouteMap({
@@ -101,7 +101,7 @@ export function RouteMap({
 
         L.polyline(latLngs, {
           color,
-          weight: isUpcoming ? 7 : 5,
+          weight: isUpcoming ? 6 : 4,
           opacity: isUpcoming ? 0.95 : 0.75,
         })
           .bindTooltip(segment.properties.segment_id, { sticky: true })
@@ -115,10 +115,10 @@ export function RouteMap({
         ];
         if (!markerRef.current) {
           markerRef.current = L.circleMarker(pos, {
-            radius: 8,
-            color: '#ffffff',
+            radius: 7,
+            color: '#141415',
             weight: 2,
-            fillColor: '#38bdf8',
+            fillColor: '#e5a93c',
             fillOpacity: 1,
           }).addTo(map);
         } else {
@@ -133,6 +133,12 @@ export function RouteMap({
 
   return (
     <div className="route-map-wrapper">
+      <div className="route-map-header">
+        <span className="route-map-title">Corridor telemetry map</span>
+        <span className="meta-mono">
+          {upcomingSegmentId ?? matchedSegmentId ?? 'No active segment'}
+        </span>
+      </div>
       <div
         ref={mapContainerRef}
         className="route-map-canvas"

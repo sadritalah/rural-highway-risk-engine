@@ -55,7 +55,7 @@ export function DriveControls({
           onClick={() => onSelectMode('live')}
           data-testid="mode-live-btn"
         >
-          <Navigation size={16} aria-hidden="true" />
+          <Navigation size={16} strokeWidth={1.5} aria-hidden="true" />
           Live GPS
         </button>
       </div>
@@ -63,7 +63,7 @@ export function DriveControls({
       {driveMode === 'demo' && (
         <div className="demo-playback-box">
           <div className="demo-step-info">
-            <span>
+            <span className="meta-mono">
               Waypoint {demoStepIndex + 1} / {demoTotalSteps}
             </span>
             <strong>{demoLabel}</strong>
@@ -77,12 +77,12 @@ export function DriveControls({
             >
               {isDemoPlaying ? (
                 <>
-                  <Pause size={18} aria-hidden="true" />
+                  <Pause size={16} strokeWidth={1.5} aria-hidden="true" />
                   Pause
                 </>
               ) : (
                 <>
-                  <Play size={18} aria-hidden="true" />
+                  <Play size={16} strokeWidth={1.5} aria-hidden="true" />
                   Play Demo
                 </>
               )}
@@ -93,7 +93,7 @@ export function DriveControls({
               onClick={onNextDemoStep}
               data-testid="demo-next-btn"
             >
-              <SkipForward size={18} aria-hidden="true" />
+              <SkipForward size={16} strokeWidth={1.5} aria-hidden="true" />
               Next
             </button>
             <button
@@ -102,7 +102,7 @@ export function DriveControls({
               onClick={onResetDemo}
               aria-label="Reset demo route"
             >
-              <RotateCcw size={18} aria-hidden="true" />
+              <RotateCcw size={16} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -116,9 +116,9 @@ export function DriveControls({
           disabled={isDownloading}
           data-testid="download-package-btn"
         >
-          <Download size={18} aria-hidden="true" />
+          <Download size={16} strokeWidth={1.5} aria-hidden="true" />
           {isDownloading
-            ? 'Caching Route Package...'
+            ? 'Caching route package'
             : cachedPackage
               ? 'Update Offline Package'
               : 'Download Offline Package'}

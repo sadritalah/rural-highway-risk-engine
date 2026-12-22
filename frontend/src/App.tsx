@@ -323,43 +323,47 @@ export function App() {
       )}
 
       <main className="main-content">
-        <RiskCard
-          assessment={assessment}
-          noMatchReason={noMatchReason}
-          isLoading={isLoading}
-          errorMessage={errorMessage}
-        />
+        <div className="primary-column">
+          <RiskCard
+            assessment={assessment}
+            noMatchReason={noMatchReason}
+            isLoading={isLoading}
+            errorMessage={errorMessage}
+          />
 
-        <RouteMap
-          segments={routeSegments}
-          currentLocation={activeLocation}
-          matchedSegmentId={assessment?.match.segment_id ?? null}
-          upcomingSegmentId={assessment?.upcoming_segment.segment_id ?? null}
-          isOnline={isOnline}
-        />
+          <RiskDetailPanel assessment={assessment} alertHistory={alertHistory} />
+        </div>
 
-        <RiskDetailPanel assessment={assessment} alertHistory={alertHistory} />
+        <div className="secondary-column">
+          <RouteMap
+            segments={routeSegments}
+            currentLocation={activeLocation}
+            matchedSegmentId={assessment?.match.segment_id ?? null}
+            upcomingSegmentId={assessment?.upcoming_segment.segment_id ?? null}
+            isOnline={isOnline}
+          />
 
-        <DriveControls
-          driveMode={driveMode}
-          isDemoPlaying={isDemoPlaying}
-          demoStepIndex={demoStepIndex}
-          demoTotalSteps={DEMO_WAYPOINTS.length}
-          demoLabel={currentWaypoint.label}
-          cachedPackage={cachedPackage}
-          isDownloading={isDownloading}
-          onSelectMode={handleSelectMode}
-          onToggleDemoPlay={() => setIsDemoPlaying((prev) => !prev)}
-          onNextDemoStep={() =>
-            setDemoStepIndex((prev) => (prev + 1) % DEMO_WAYPOINTS.length)
-          }
-          onResetDemo={() => {
-            setIsDemoPlaying(false);
-            setDemoStepIndex(0);
-            alertManagerRef.current.reset();
-          }}
-          onDownloadPackage={handleDownloadPackage}
-        />
+          <DriveControls
+            driveMode={driveMode}
+            isDemoPlaying={isDemoPlaying}
+            demoStepIndex={demoStepIndex}
+            demoTotalSteps={DEMO_WAYPOINTS.length}
+            demoLabel={currentWaypoint.label}
+            cachedPackage={cachedPackage}
+            isDownloading={isDownloading}
+            onSelectMode={handleSelectMode}
+            onToggleDemoPlay={() => setIsDemoPlaying((prev) => !prev)}
+            onNextDemoStep={() =>
+              setDemoStepIndex((prev) => (prev + 1) % DEMO_WAYPOINTS.length)
+            }
+            onResetDemo={() => {
+              setIsDemoPlaying(false);
+              setDemoStepIndex(0);
+              alertManagerRef.current.reset();
+            }}
+            onDownloadPackage={handleDownloadPackage}
+          />
+        </div>
       </main>
 
       <SafetyDisclaimer />

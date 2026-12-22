@@ -18,7 +18,7 @@ export function OfflineBanner({ isOnline, cachedPackage }: OfflineBannerProps) {
         role="status"
         data-testid="offline-banner"
       >
-        <WifiOff size={18} aria-hidden="true" />
+        <WifiOff size={16} strokeWidth={1.5} aria-hidden="true" />
         <div>
           <strong>Offline — no cached route package available</strong>
           <p>
@@ -38,7 +38,7 @@ export function OfflineBanner({ isOnline, cachedPackage }: OfflineBannerProps) {
       role="status"
       data-testid="offline-banner"
     >
-      <Database size={18} aria-hidden="true" />
+      <Database size={16} strokeWidth={1.5} aria-hidden="true" />
       <div>
         <strong>Offline — using downloaded road data</strong>
         <p>
